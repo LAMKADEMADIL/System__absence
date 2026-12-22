@@ -32,13 +32,13 @@ export default function Login() {
     e.preventDefault();
     setLoading(true);
     setError(null);
-    
+
     const trimmedEmail = email.trim();
     const trimmedPassword = password.trim();
 
     try {
       const user = await loginUser(trimmedEmail, trimmedPassword, role);
-      
+
       // Save trimmed email for next time
       localStorage.setItem('lastLoginEmail', trimmedEmail);
 
@@ -58,22 +58,22 @@ export default function Login() {
 
   if (showSplash) {
     return (
-      <div 
-        className="d-flex flex-column align-items-center justify-content-center" 
-        style={{ 
-          minHeight: '100vh', 
+      <div
+        className="d-flex flex-column align-items-center justify-content-center"
+        style={{
+          minHeight: '100vh',
           background: 'linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #f1f5f9 100%)',
           fontFamily: "'Inter', sans-serif"
         }}
       >
         <img src={Logo} alt="Logo" style={{ width: '120px', height: 'auto', animation: 'pulse 2s infinite ease-in-out', transform: 'translateY(-40px)' }} />
-        
+
         <div className="position-absolute bottom-0 mb-5 text-center">
            <div className="text-dark fw-900 mb-1" style={{ fontSize: '1rem' }}>
              © 2026 ISTA Tertiaire My Rachid
            </div>
            <small className="text-dark fw-bold opacity-75">
-             Développé par <span style={{ color: '#2563eb' }}>Adil Lamkadem</span>
+             {/* Développé par <span style={{ color: '#2563eb' }}>Adil Lamkadem</span> */}
            </small>
         </div>
 
@@ -89,10 +89,10 @@ export default function Login() {
   }
 
   return (
-    <div 
-      className="d-flex align-items-center justify-content-center" 
-      style={{ 
-        minHeight: '100vh', 
+    <div
+      className="d-flex align-items-center justify-content-center"
+      style={{
+        minHeight: '100vh',
         background: 'linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #f1f5f9 100%)',
         padding: '40px 0'
       }}
@@ -116,8 +116,8 @@ export default function Login() {
             </div>
             <Row className="justify-content-center g-5">
               <Col md={5}>
-                <Card 
-                  className="h-100 border-0 shadow-lg p-4 hover-card" 
+                <Card
+                  className="h-100 border-0 shadow-lg p-4 hover-card"
                   style={{ borderRadius: '30px', cursor: 'pointer', backgroundColor: 'rgba(255,255,255,0.8)' }}
                 >
                   <h2 className="fw-900 mb-4 text-primary text-center" style={{ fontSize: '1.75rem' }}>Directeur</h2>
@@ -127,18 +127,18 @@ export default function Login() {
                     <div className="task-item"><span className="checkmark border-primary text-primary">✓</span> Suivi global des absences</div>
                     <div className="task-item"><span className="checkmark border-primary text-primary">✓</span> Réinitialisation des comptes</div>
                   </div>
-                  <Button 
+                  <Button
                     className="w-100 fw-bold py-3 mt-auto shadow-sm border-0 text-white btn-primary"
                     onClick={() => { setRole('admin'); setView('login'); }}
                   >
-                    Accéder à l'Espace 
+                    Accéder à l'Espace
                   </Button>
                 </Card>
               </Col>
 
               <Col md={5}>
-                <Card 
-                  className="h-100 border-0 shadow-lg p-4 hover-card" 
+                <Card
+                  className="h-100 border-0 shadow-lg p-4 hover-card"
                   style={{ borderRadius: '30px', cursor: 'pointer', backgroundColor: 'rgba(255,255,255,0.8)' }}
                 >
                   <h2 className="fw-900 mb-4 text-success text-center" style={{ fontSize: '1.75rem' }}>Gestionnaire</h2>
@@ -148,11 +148,11 @@ export default function Login() {
                     <div className="task-item"><span className="checkmark border-success text-success">✓</span> Génération des rapports PDF</div>
                     <div className="task-item"><span className="checkmark border-success text-success">✓</span> Gestion des déverrouillages</div>
                   </div>
-                  <button 
+                  <button
                     className="w-100 btn-green-fixed shadow-sm"
                     onClick={() => { setRole('manager'); setView('login'); }}
                   >
-                    Accéder à l'Espace 
+                    Accéder à l'Espace
                   </button>
                 </Card>
               </Col>
@@ -162,7 +162,7 @@ export default function Login() {
                  © 2026 ISTA Tertiaire My Rachid
                </div>
                <small className="text-dark fw-bold opacity-75">
-                 Développé par <span style={{ color: '#2563eb' }}>Adil Lamkadem</span>
+                 {/* Développé par <span style={{ color: '#2563eb' }}>Adil Lamkadem</span> */}
                </small>
             </div>
           </>
@@ -182,12 +182,12 @@ export default function Login() {
                 <Form onSubmit={handleLogin}>
                   <Form.Group className="mb-3" controlId="formBasicEmail">
                     <Form.Label className="small fw-bold">Email ou Matricule</Form.Label>
-                    <Form.Control 
-                      type="text" 
-                      placeholder="votre@email.com ou matricule" 
+                    <Form.Control
+                      type="text"
+                      placeholder="votre@email.com ou matricule"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      required 
+                      required
                       className="py-3 px-4 border-0 shadow-sm"
                       style={{ borderRadius: '15px', backgroundColor: '#f8fafc', fontSize: '1rem' }}
                     />
@@ -195,21 +195,21 @@ export default function Login() {
 
                   <Form.Group className="mb-4" controlId="formBasicPassword">
                     <Form.Label className="small fw-bold">Mot de passe</Form.Label>
-                    <Form.Control 
-                      type="password" 
-                      placeholder="••••••••" 
+                    <Form.Control
+                      type="password"
+                      placeholder="••••••••"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      required 
+                      required
                       className="py-3 px-4 border-0 shadow-sm"
                       style={{ borderRadius: '15px', backgroundColor: '#f8fafc', fontSize: '1rem' }}
                     />
                   </Form.Group>
 
-                  <Button 
+                  <Button
                     variant={isDir ? 'primary' : 'success'}
-                    type="submit" 
-                    className={`w-100 fw-bold py-3 mb-3 shadow text-white border-0 ${isDir ? 'btn-primary' : 'btn-green-fixed'}`} 
+                    type="submit"
+                    className={`w-100 fw-bold py-3 mb-3 shadow text-white border-0 ${isDir ? 'btn-primary' : 'btn-green-fixed'}`}
                     disabled={loading}
                     style={{ borderRadius: '15px', fontSize: '1.1rem' }}
                   >
@@ -217,9 +217,9 @@ export default function Login() {
                       <><Spinner animation="border" size="sm" className="me-2" />Connexion...</>
                     ) : 'Se Connecter'}
                   </Button>
-                  
-                  <Button 
-                    variant="outline-light" 
+
+                  <Button
+                    variant="outline-light"
                     className="w-100 text-muted small border-0 py-2 mt-3 fw-bold return-btn"
                     onClick={() => setView('select')}
                     style={{ borderRadius: '12px', transition: 'all 0.3s ease' }}
@@ -234,11 +234,11 @@ export default function Login() {
 
         <style>{`
            @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap');
-           
+
            body { font-family: 'Inter', sans-serif; }
            .fw-900 { font-weight: 900 !important; }
-           
-           html, body, * { 
+
+           html, body, * {
              scrollbar-width: none !important; /* Firefox */
              -ms-overflow-style: none !important; /* IE and Edge */
            }
@@ -250,13 +250,13 @@ export default function Login() {
              transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
              border: 1px solid rgba(255,255,255,0.3) !important;
            }
-           
+
            .hover-card:hover {
              transform: translateY(-15px) scale(1.02);
              box-shadow: 0 30px 60px -12px rgba(15, 23, 42, 0.15) !important;
              background-color: #ffffff !important;
            }
-           
+
            .task-item {
              display: flex;
              align-items: center;
@@ -265,7 +265,7 @@ export default function Login() {
              color: #475569;
              font-size: 0.95rem;
            }
-           
+
            .checkmark {
              width: 24px;
              height: 24px;
@@ -279,15 +279,15 @@ export default function Login() {
              flex-shrink: 0;
              font-weight: bold;
            }
-           
+
            .text-primary { color: #2563eb !important; }
            .text-success { color: #059669 !important; }
            .btn-primary { background-color: #2563eb !important; border-radius: 15px !important; }
-           
-           .btn-green-fixed { 
-             background-color: #059669 !important; 
-             color: white !important; 
-             border: none !important; 
+
+           .btn-green-fixed {
+             background-color: #059669 !important;
+             color: white !important;
+             border: none !important;
              border-radius: 12px !important;
              padding: 1.1rem !important;
              font-weight: bold !important;
