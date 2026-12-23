@@ -1,26 +1,42 @@
 {
   "name": "electron-react-boilerplate",
   "version": "4.6.0",
-  "description": "A foundation for scalable desktop apps",
+  "description": "SAS - Systeme de Suivi d'Absence",
   "license": "MIT",
   "main": "./release/app/dist/main/main.js",
+
   "scripts": {
     "build": "concurrently \"npm run build:main\" \"npm run build:renderer\"",
+
     "build:dll": "cross-env NODE_ENV=development TS_NODE_TRANSPILE_ONLY=true NODE_OPTIONS=\"-r ts-node/register --no-warnings\" webpack --config ./.erb/configs/webpack.config.renderer.dev.dll.ts",
+
     "build:main": "cross-env NODE_ENV=production TS_NODE_TRANSPILE_ONLY=true NODE_OPTIONS=\"-r ts-node/register --no-warnings\" webpack --config ./.erb/configs/webpack.config.main.prod.ts",
+
     "build:renderer": "cross-env NODE_ENV=production TS_NODE_TRANSPILE_ONLY=true NODE_OPTIONS=\"--max-old-space-size=4096 -r ts-node/register --no-warnings\" webpack --config ./.erb/configs/webpack.config.renderer.prod.ts",
+
     "postinstall": "ts-node .erb/scripts/check-native-dep.js && electron-builder install-app-deps && npm run build:dll",
+
     "lint": "cross-env NODE_ENV=development eslint . --ext .js,.jsx,.ts,.tsx",
+
     "lint:fix": "cross-env NODE_ENV=development eslint . --ext .js,.jsx,.ts,.tsx --fix",
+
     "package": "ts-node ./.erb/scripts/clean.js dist && npm run build && electron-builder build --publish never && npm run build:dll",
+
     "rebuild": "electron-rebuild --parallel --types prod,dev,optional --module-dir release/app",
+
     "prestart": "cross-env NODE_ENV=development TS_NODE_TRANSPILE_ONLY=true NODE_OPTIONS=\"-r ts-node/register --no-warnings\" webpack --config ./.erb/configs/webpack.config.main.dev.ts",
+
     "start": "ts-node ./.erb/scripts/check-port-in-use.js && npm run prestart && npm run start:renderer",
+
     "start:main": "concurrently -k \"cross-env NODE_ENV=development TS_NODE_TRANSPILE_ONLY=true webpack --watch --config ./.erb/configs/webpack.config.main.dev.ts\" \"electronmon ./.erb/dll/main.bundle.dev.js\"",
+
     "start:preload": "cross-env NODE_ENV=development TS_NODE_TRANSPILE_ONLY=true NODE_OPTIONS=\"-r ts-node/register --no-warnings\" webpack --config ./.erb/configs/webpack.config.preload.dev.ts",
+
     "start:renderer": "cross-env NODE_ENV=development TS_NODE_TRANSPILE_ONLY=true NODE_OPTIONS=\"-r ts-node/register --no-warnings\" webpack serve --config ./.erb/configs/webpack.config.renderer.dev.ts",
+
     "web": "cross-env WEB=true NODE_ENV=development TS_NODE_TRANSPILE_ONLY=true NODE_OPTIONS=\"-r ts-node/register --no-warnings\" webpack serve --config ./.erb/configs/webpack.config.renderer.dev.ts"
   },
+
   "dependencies": {
     "@electron/notarize": "^3.0.0",
     "@emailjs/browser": "^4.4.1",
@@ -44,6 +60,7 @@
     "recharts": "^3.8.1",
     "xlsx": "^0.18.5"
   },
+
   "devDependencies": {
     "@electron/rebuild": "^3.7.1",
     "@pmmmwh/react-refresh-webpack-plugin": "^0.5.15",
@@ -77,7 +94,7 @@
     "eslint-config-erb": "^4.1.0",
     "eslint-import-resolver-typescript": "^4.1.1",
     "eslint-import-resolver-webpack": "^0.13.10",
-    "eslint-plugin-compat": "^6.0.2",
+    "eslint-plugin-compat": "^6.0.0",
     "eslint-plugin-import": "^2.31.0",
     "eslint-plugin-jest": "^28.11.0",
     "eslint-plugin-jsx-a11y": "^6.10.2",
@@ -96,7 +113,7 @@
     "prettier": "^3.5.3",
     "react-refresh": "^0.16.0",
     "react-test-renderer": "^18.2.0",
-    "rimraf": "^6.0.1",
+    "rimraf": "^6.0.0",
     "sass": "^1.86.0",
     "sass-loader": "^16.0.5",
     "style-loader": "^4.0.0",
@@ -114,31 +131,48 @@
     "webpack-dev-server": "^5.2.0",
     "webpack-merge": "^6.0.1"
   },
+
   "build": {
     "productName": "Systeme_Absence",
     "appId": "com.absence.system",
+
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "LAMKADEMADIL",
+        "repo": "System__absence",
+        "releaseType": "release"
+      }
+    ],
+
     "asar": true,
     "asarUnpack": "**/*.node",
+
     "files": [
       "dist",
       "node_modules",
       "package.json"
     ],
+
     "afterPack": ".erb/scripts/notarize.js",
+
     "directories": {
       "app": "release/app",
       "buildResources": "assets",
       "output": "release/build_final"
     },
+
     "win": {
       "target": [
         "nsis"
       ],
       "icon": "assets/icon.ico"
     },
+
     "extraResources": [
       "./serviceAccountKey.json"
     ],
+
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
