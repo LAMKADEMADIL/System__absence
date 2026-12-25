@@ -101,11 +101,6 @@ export default function SplashScreen({ navigation }: any) {
           resizeMode="contain"
         />
       </Animated.View>
-      
-      <Animated.View style={[styles.devContainer, { opacity: fadeAnim }]}>
-        <Text style={styles.devLabel}>Developed by</Text>
-        <Text style={styles.devName}>Adil Lamkadem</Text>
-      </Animated.View>
     </View>
   );
 }
@@ -121,22 +116,4 @@ const styles = StyleSheet.create({
     width: width * 0.35,
     height: width * 0.35,
   },
-  devContainer: {
-    position: 'absolute',
-    bottom: 50,
-    alignItems: 'center',
-  },
-  devLabel: {
-    fontSize: 12,
-    color: '#94A3B8',
-    fontWeight: '500',
-    textTransform: 'uppercase',
-    letterSpacing: 1,
-  },
-  devName: {
-    fontSize: 16,
-    color: '#1E3A8A',
-    fontWeight: '800',
-    marginTop: 4,
-  }
 });
